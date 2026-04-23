@@ -1,0 +1,41 @@
+﻿@page
+@model BaranagayService.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h2>Barangay Records</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Purok Address</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var barangay in Model.Service)
+        {
+            <tr>
+                <td>@barangay.Id</td>
+                <td>@barangay.Name</td>
+                <td>@barangay.PurokAddress</td>
+
+                <td>
+                    <form method="post">
+                        <button type="submit"
+                                class="btn btn-danger"
+                                asp-page-handler="Delete"
+                                asp-route-id="@barangay.Id"
+                                onclick="return confirm('Are you sure you want to delete @barangay.Name?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
